@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Promoção Relâmpago</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #FF1493; /* Rosa vibrante */
+        color: #FFFFFF;
+        text-align: center;
+        padding: 50px 20px;
+        margin: 0;
+        overflow: hidden;
+        position: relative;
+    }
+
+    h1 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        animation: pulsarTexto 1.5s infinite alternate;
+    }
+
+    p {
+        font-size: 1.5rem;
+        margin-bottom: 30px;
+        animation: pulsarTexto 2s infinite alternate;
+    }
+
+    #contador {
+        font-size: 2rem;
+        font-weight: bold;
+        margin-bottom: 30px;
+        color: #FF69B4;
+        animation: piscarContador 1s step-end infinite;
+    }
+
+    button {
+        background-color: #FF69B4; /* Rosa vibrante */
+        color: #FFFFFF;
+        border: none;
+        padding: 20px 60px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: background 0.3s, transform 0.2s;
+        animation: pulsarButton 1.5s infinite alternate;
+    }
+
+    button:hover {
+        background-color: #D15B8F;
+        transform: scale(1.1);
+    }
+
+    /* Efeito pulsante para título e texto */
+    @keyframes pulsarTexto {
+        0% { opacity: 0.8; }
+        100% { opacity: 1; }
+    }
+
+    /* Efeito de brilho pulsante no botão */
+    @keyframes pulsarButton {
+        0% { box-shadow: 0 0 10px 0 rgba(255, 105, 180, 0.5); }
+        50% { box-shadow: 0 0 30px 5px rgba(255, 105, 180, 0.8); }
+        100% { box-shadow: 0 0 10px 0 rgba(255, 105, 180, 0.5); }
+    }
+
+    /* Piscar contador */
+    @keyframes piscarContador {
+        0% { opacity: 1; }
+        50% { opacity: 0.3; }
+        100% { opacity: 1; }
+    }
+
+    /* Efeito de fundo brilhante e animado */
+    .glitter {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('https://cdn.pixabay.com/photo/2017/10/17/20/33/sparkles-2851106_960_720.jpg') repeat;
+        animation: glitter 2s infinite linear;
+        opacity: 0.4;
+    }
+
+    @keyframes glitter {
+        0% { background-position: 0 0; }
+        100% { background-position: 100% 100%; }
+    }
+
+    /* Partículas brilhantes pulando */
+    .particles {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1;
+        animation: particulas 2s infinite;
+    }
+
+    @keyframes particulas {
+        0% {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 0;
+        }
+        50% {
+            transform: translate(-50%, -50%) scale(1.2);
+            opacity: 1;
+        }
+        100% {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 0;
+        }
+    }
+
+    /* Para garantir que os elementos fiquem visíveis */
+    .content {
+        position: relative;
+        z-index: 2;
+    }
+</style>
+</head>
+<body>
+    <!-- Efeito glitter no fundo -->
+    <div class="glitter"></div>
+    <!-- Efeito partículas brilhantes -->
+    <div class="particles"></div>
+
+    <div class="content">
+        <h1>Oferta Relâmpago!</h1>
+        <p>Aproveite agora, antes que acabe!</p>
+        <div id="contador"></div>
+        <button id="btnOferta">Garanta sua Oferta</button>
+    </div>
+
+    <script>
+        // Contador regressivo
+        let tempoRestante = 10 * 60; // 10 minutos em segundos
+        const contador = document.getElementById('contador');
+        const botaoOferta = document.getElementById('btnOferta');
+        
+        function atualizarContador() {
+            let minutos = Math.floor(tempoRestante / 60);
+            let segundos = tempoRestante % 60;
+
+            contador.textContent = `${minutos}m : ${segundos}s`;
+
+            if (tempoRestante > 0) {
+                tempoRestante--;
+                setTimeout(atualizarContador, 1000);
+            } else {
+                contador.textContent = "Oferta encerrada, aguarde a próxima!";
+                botaoOferta.disabled = true;  // Desabilita o botão após o tempo
+                botaoOferta.textContent = "Oferta Encerrada"; // Muda o texto do botão
+            }
+        }
+
+        // Função para abrir a página de vendas ao clicar no botão
+        function abrirPaginaVendas() {
+            // Aqui você coloca a URL da sua página de vendas
+            window.location.href = "https://www.sua-pagina-de-vendas.com";
+        }
+
+        // Definir ação do botão
+        botaoOferta.addEventListener('click', abrirPaginaVendas);
+
+        atualizarContador();
+    </script>
+</body>
+</html>
